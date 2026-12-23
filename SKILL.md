@@ -2,7 +2,7 @@
 name: send-discord-dm-app-skill
 description: "文脈: DiscordのDMの送信。種類: アプリケーションスキル。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
 metadata:
-  skill-version: "0.4.0"
+  skill-version: "0.5.0"
   design-name: "人の判断を切り出すAgent Skillsの設計"
   design-version: "9.0.0"
   design-url: "https://app.notion.com/p/3eaf2fd6925e8102b86fee3b6b3dd5a3"
@@ -12,24 +12,24 @@ metadata:
 
 # 目的
 
-指示者が、AIエージェントの画面を見ていなくても、自分の番が来たことに気づけるようにする。
+指示者が、AIエージェントからの知らせを、Discord の DM で受け取れるようにする。
 
 # 要求と打ち手
 
-## 1. AIエージェントからの通知を、Discord の DM で受け取りたい
+## 1. AIエージェントからの知らせを、Discord の DM で受け取りたい
 
-### 1-1. 通知の文を受け取る
+### 1-1. DM の文を受け取る
 
-1. 頼んだ側から、通知の文を受け取る。
-2. いつ通知するかと、何を載せるかを、このスキルが決めるかは、`J1`に聞く。
+1. 頼んだ側から、DM の文を受け取る。
+2. いつ送るかと、何を載せるかを、このスキルが決めるかは、`J1`に聞く。
 
 ### 1-2. DM で送る
 
-1. 通知の文を、UTF-8 の一時ファイルに書く。
+1. DM の文を、UTF-8 の一時ファイルに書く。
 2. `G1`を参照する。宛先と、長い文の扱いは`J2`に聞き、プロジェクトのフォルダで次を実行する。スキルのフォルダへ cd しない。
 
 ```bash
-uv run <skill-dir>/scripts/send_notification.py <通知の文のファイル>
+uv run <skill-dir>/scripts/send_discord_dm.py <DM の文のファイル>
 ```
 
    - 送れたら、`{"sent": <送った数>, "message_ids": [...]}` を標準出力に出す。
@@ -48,9 +48,9 @@ uv run <skill-dir>/scripts/send_notification.py <通知の文のファイル>
 
 | ID | 聞きたい事 | 判断先 | 欲しい答えの形 |
 |---|---|---|---|
-| J1 | Discord への通知を頼まれたとき、いつ通知するかと、何を載せるかを、このスキルが決めるか | [notification-scope.md](references/notification-scope.md) | 決めるか決めないかと、通知の文が無いときの扱い |
-| J2 | 通知を Discord の DM で送るとき、宛先と、1通の上限を超える文をどう扱うか | [discord-dm-send.md](references/discord-dm-send.md) | 宛先と、長い文の送り方 |
-| J3 | `send_notification.py` が失敗したとき、このスキルのどの設定の不足によるものか | [dm-missing-setup.md](references/dm-missing-setup.md) | 不足している設定と、README のどの見出しを案内するか |
+| J1 | DM を頼まれたとき、いつ送るかと、何を載せるかを、このスキルが決めるか | [dm-scope.md](references/dm-scope.md) | 決めるか決めないかと、DM の文が無いときの扱い |
+| J2 | Bot から DM を送るとき、宛先と、1通の上限を超える文をどう扱うか | [discord-dm-send.md](references/discord-dm-send.md) | 宛先と、長い文の送り方 |
+| J3 | `send_discord_dm.py` が失敗したとき、このスキルのどの設定の不足によるものか | [dm-missing-setup.md](references/dm-missing-setup.md) | 不足している設定と、README のどの見出しを案内するか |
 
 # 一般的な業務知識の参照表
 

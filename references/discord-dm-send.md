@@ -2,17 +2,17 @@
 
 ## 扱うこと
 
-通知を Discord の DM で送るとき、宛先と、1通の上限を超える文をどう扱うか
+Bot から DM を送るとき、宛先と、1通の上限を超える文をどう扱うか
 
 ## 答え方
 
 ### 0. 判断全体
 
-Bot から、利用者1人に DM で通知を送るときに、次のとおりにする。
+Bot から、利用者1人に DM を送るときに、次のとおりにする。
 
 ### 1. 宛先は、`.env` に書かれた利用者1人だけにする
 
-宛先は、`.env` の `DISCORD_NOTIFICATION_USER_ID` の利用者1人。呼び出し側で、ほかの利用者に送らない。
+宛先は、`.env` の `DISCORD_DM_USER_ID` の利用者1人。呼び出し側で、ほかの利用者に送らない。
 
 ### 2. 1通の上限を超える文は、切り捨てず、分けて順に送る
 
@@ -38,5 +38,5 @@ Bot から、利用者1人に DM で通知を送るときに、次のとおり�
 
 ## 道具
 
-- 答え方1：`scripts/send_notification.py` が、宛先を、環境変数 `DISCORD_NOTIFICATION_USER_ID`、無ければ起動フォルダの `.env` から読む。引数では、宛先を受け取らない。
-- 答え方2：`scripts/send_notification.py` が、discord-api-generic-logic-skill の `discord_client.send_dm()` で、分けて順に送る。
+- 答え方1：`scripts/send_discord_dm.py` が、宛先を、環境変数 `DISCORD_DM_USER_ID`、無ければ起動フォルダの `.env` から読む。引数では、宛先を受け取らない。
+- 答え方2：`scripts/send_discord_dm.py` が、discord-api-generic-logic-skill の `discord_client.send_dm()` で、分けて順に送る。

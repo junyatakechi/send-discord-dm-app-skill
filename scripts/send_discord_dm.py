@@ -2,12 +2,12 @@
 # /// script
 # requires-python = ">=3.11"
 # ///
-"""通知の文を、Discord の Bot から DM で送る。
+"""渡された文を、Discord の Bot から DM で送る。
 
 Usage:
-  uv run send_notification.py <通知の文のファイル>
+  uv run send_discord_dm.py <DM の文のファイル>
 
-ファイルは UTF-8 のテキスト。宛先は、`DISCORD_NOTIFICATION_USER_ID` の利用者1人で、引数では受け取らない。
+ファイルは UTF-8 のテキスト。宛先は、`DISCORD_DM_USER_ID` の利用者1人で、引数では受け取らない。
 環境変数、無ければ起動フォルダの `.env` から読む。
 通信・Bot のトークン・1通の上限を超える文の分け方は、discord-api-generic-logic-skill の道具が受け持つ。
 
@@ -34,15 +34,15 @@ except ModuleNotFoundError:
     sys.stderr.write("ModuleNotFoundError: %s が、このスキルと同じ skills フォルダにありません。\n" % DEPENDENCY)
     sys.exit(1)
 
-USER_ID_KEY = "DISCORD_NOTIFICATION_USER_ID"
+USER_ID_KEY = "DISCORD_DM_USER_ID"
 
 
 class DiscordSetupError(DiscordError):
-    """通知を受け取る利用者のIDが、設定されていない、または形が違う。"""
+    """DM を受け取る利用者のIDが、設定されていない、または形が違う。"""
 
 
 def load_user_id():
-    """通知を受け取る利用者のIDを、環境変数、無ければ起動フォルダの `.env` から読む。"""
+    """DM を受け取る利用者のIDを、環境変数、無ければ起動フォルダの `.env` から読む。"""
     user_id = load_env().get(USER_ID_KEY, "").strip()
     if not user_id:
         raise DiscordSetupError("%s が設定されていません。" % USER_ID_KEY)
@@ -53,7 +53,7 @@ def load_user_id():
 
 def main(argv):
     if len(argv) != 2:
-        sys.stderr.write("Usage: uv run send_notification.py <通知の文のファイル>\n")
+        sys.stderr.write("Usage: uv run send_discord_dm.py <DM の文のファイル>\n")
         return 2
     try:
         with open(argv[1], "r", encoding="utf-8-sig") as f:
@@ -64,7 +64,7 @@ def main(argv):
 
     total = len(split_content(text))
     if not total:
-        sys.stderr.write("ValueError: 通知の文が空です。\n")
+        sys.stderr.write("ValueError: DM の文が空です。\n")
         return 2
 
     ids = []

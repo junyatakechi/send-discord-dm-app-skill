@@ -2,7 +2,7 @@
 
 ## 扱うこと
 
-`send_notification.py` が失敗したとき、このスキルのどの設定の不足によるものか
+`send_discord_dm.py` が失敗したとき、このスキルのどの設定の不足によるものか
 
 ## 答え方
 
@@ -12,11 +12,11 @@ Bot のトークン・Bot を入れたサーバー・DM を受け取る設定の
 
 ### 1. `DiscordSetupError` は、ユーザーID が無いか、ID でないものを書いている
 
-`DiscordSetupError`（`DISCORD_NOTIFICATION_USER_ID が設定されていません。`）は、起動フォルダの `.env` にそのキーが無いか、値が空。プロジェクトのフォルダの外で起動したときも、こうなる。`DISCORD_NOTIFICATION_USER_ID が数字ではありません。` は、名前やメンションなど、ID でないものを書いている。どちらも、README の「通知を受け取るユーザーID を書く」を案内する。
+`DiscordSetupError`（`DISCORD_DM_USER_ID が設定されていません。`）は、起動フォルダの `.env` にそのキーが無いか、値が空。プロジェクトのフォルダの外で起動したときも、こうなる。`DISCORD_DM_USER_ID が数字ではありません。` は、名前やメンションなど、ID でないものを書いている。どちらも、README の「DM を受け取るユーザーID を書く」を案内する。
 
 ### 2. コード 10013 と 50033 は、`.env` のユーザーID が違う
 
-`DiscordAPIError` の終わりが「（コード 10013）」か「（コード 50033）」なら、`.env` に書いたIDの利用者が見つからない。README の「通知を受け取るユーザーID を書く」を案内し、コピーし直してもらう。
+`DiscordAPIError` の終わりが「（コード 10013）」か「（コード 50033）」なら、`.env` に書いたIDの利用者が見つからない。README の「DM を受け取るユーザーID を書く」を案内し、コピーし直してもらう。
 
 ### 3. `ModuleNotFoundError` は、依存するスキルが並んでいない
 
@@ -38,7 +38,7 @@ Bot のトークン・Bot を入れたサーバー・DM を受け取る設定の
 
 | 材料 | 種類 | 必須 | 形 | 無いとき |
 |---|---|---|---|---|
-| `send_notification.py` が標準エラーに出した失敗 | 対象の値 | ○ | `{"例外": "DiscordSetupError", "メッセージ": "DISCORD_NOTIFICATION_USER_ID が設定されていません。"}` | 判断できない |
+| `send_discord_dm.py` が標準エラーに出した失敗 | 対象の値 | ○ | `{"例外": "DiscordSetupError", "メッセージ": "DISCORD_DM_USER_ID が設定されていません。"}` | 判断できない |
 
 ## 計算
 
@@ -46,4 +46,4 @@ Bot のトークン・Bot を入れたサーバー・DM を受け取る設定の
 
 ## 道具
 
-- 答え方1〜3：`scripts/send_notification.py` は、標準エラーに「<例外の名前>: <メッセージ>」を出し、Discord のエラーコードがあれば、終わりに「（コード <番号>）」を付ける。
+- 答え方1〜3：`scripts/send_discord_dm.py` は、標準エラーに「<例外の名前>: <メッセージ>」を出し、Discord のエラーコードがあれば、終わりに「（コード <番号>）」を付ける。
