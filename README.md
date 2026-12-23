@@ -1,4 +1,4 @@
-# send-discord-notification-app-skill
+# send-discord-dm-app-skill
 
 AIエージェントからの通知を、Discord の DM で送るアプリケーションスキル。
 いつ通知するかと、何を載せるかは決めず、頼まれた文をそのまま送る。Claude Code と Codex のどちらでも使える。
@@ -13,7 +13,7 @@ AIエージェントからの通知を、Discord の DM で送るアプリケー
 プロジェクトのフォルダで、Claude Code では `.claude/skills/` に、Codex では `.agents/skills/` にクローンする。
 
 ```bash
-git clone https://github.com/junyatakechi/send-discord-notification-app-skill.git .claude/skills/send-discord-notification-app-skill
+git clone https://github.com/junyatakechi/send-discord-dm-app-skill.git .claude/skills/send-discord-dm-app-skill
 ```
 
 ## セットアップ
@@ -35,5 +35,5 @@ git clone https://github.com/junyatakechi/send-discord-notification-app-skill.gi
 スキル名を指名し、通知の文を渡す。指名しないと、このスキルは読み込まれない。Codex では、`/` を `$` に替えて指名する。
 
 ```
-/send-discord-notification-app-skill 「確認をお願いします」と通知して
+/send-discord-dm-app-skill 「確認をお願いします」と通知して
 ```
