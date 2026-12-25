@@ -13,7 +13,7 @@ AIエージェントからの知らせを、Discord の DM で送るアプリケ
 プロジェクトのフォルダで、Claude Code では `.claude/skills/` に、Codex では `.agents/skills/` にクローンする。
 
 ```bash
-git clone https://github.com/junyatakechi/send-discord-dm-app-skill.git .claude/skills/send-discord-dm-app-skill
+git clone https://github.com/takechi-labs/send-discord-dm-app-skill.git .claude/skills/send-discord-dm-app-skill
 ```
 
 ## セットアップ
